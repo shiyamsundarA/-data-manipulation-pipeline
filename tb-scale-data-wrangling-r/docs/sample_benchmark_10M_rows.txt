@@ -1,0 +1,33 @@
+
+== STAGE 1/5 -- Generate / locate raw dataset ==
+[generate] wrote 10,000,000 rows -> /home/claude/tb-scale-data-wrangling-r/data/transactions.csv (650.7 MB) in 4.73s
+
+== STAGE 2/5 -- Ingest with fread() ==
+[ingest] read 10,000,000 rows x 10 cols in 3.25s (534.1 MB in memory)
+[ingest] table memory address: 0x5614583a8330
+
+== STAGE 3/5 -- setkey() / setindex() low-level indexing ==
+[setkey] key build: 0.926s | unkeyed scan: 0.4940s | keyed lookup: 0.0020s | key(txn) = customer_id
+[setkey] secondary index lookup (store_id): 0.0070s | indices(txn) = store_id
+[setkey] re-keyed on composite key: region, category
+
+== STAGE 4/5 -- Complex grouping aggregations ==
+[agg] region x category summary: 40 groups in 0.780s
+[agg] monthly trend: 240 rows in 4.277s
+[agg] store-level weighted avg price: 250 stores in 0.260s
+[agg] top-3 products per category: 24 rows in 0.717s
+[agg] multi-metric .SDcols sweep: 5 rows in 0.389s
+
+== STAGE 5/5 -- In-place (:=) column updates ==
+[inplace] address before := chain: 0x5614583a8330
+[inplace] address after  := chain: 0x5614583a8330
+[inplace] same allocation? TRUE
+tracemem[0x56145850e950 -> 0x56145a18d430]: eval eval withVisible source 
+tracemem[0x56145a18d430 -> 0x56145a18da88]: $<-.data.frame $<- eval eval withVisible source 
+[inplace] data.frame copy-on-modify triggered: TRUE
+[inplace] set()-based discount applied to 3,998,820 rows in 0.330s
+[inplace] final table: 10,000,000 rows x 13 cols, 686.7 MB in memory
+[inplace] wrote enriched table -> /home/claude/tb-scale-data-wrangling-r/output/transactions_enriched.csv
+
+[pipeline] TOTAL elapsed: 29.38s for 10,000,000 rows
+[pipeline] peak object size in memory: 686.7 MB
